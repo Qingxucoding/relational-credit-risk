@@ -1,0 +1,245 @@
+{
+  "protocol_sha256": "47ffb6e3cde611800e772b2a41fcc1cc74225d14f21f77f113195e17feb00e27",
+  "mask_indexing": "each mask indexes original rows of its own raw CSV, not application rows",
+  "planned_only_columns": [
+    "bureau.DAYS_CREDIT_ENDDATE",
+    "installments_payments.DAYS_INSTALMENT",
+    "previous_application.DAYS_FIRST_DUE",
+    "previous_application.DAYS_LAST_DUE",
+    "previous_application.DAYS_LAST_DUE_1ST_VERSION",
+    "previous_application.DAYS_TERMINATION"
+  ],
+  "shared_rules": {
+    "bureau_update_positive": "exclude entire row from bureau predictive derivatives; keep application",
+    "bureau_missing_update": "quarantine unknown update; no missing cases in release",
+    "bureau_id_bridge": "all raw ID pairs usable for joining independent bureau_balance rows; no parent business values or late-update flags become predictors",
+    "monthly_zero": "one Boolean presence marker only; no numeric/status/count/last/recency/trend contribution",
+    "monthly_values": "MONTHS_BALANCE < 0 only",
+    "planned_dates": "planned namespace only, never observed-event or actual delinquency timing",
+    "actual_events": "finite relative date <= 0; no 365243; missing is unknown",
+    "no_pseudo_calendar": true
+  },
+  "dictionary_evidence": [
+    {
+      "": "2",
+      "Table": "application_{train|test}.csv",
+      "Row": "TARGET",
+      "Description": "Target variable (1 - client with payment difficulties: he/she had late payment more than X days on at least one of the first Y installments of the loan in our sample, 0 - all other cases)",
+      "Special": ""
+    },
+    {
+      "": "20",
+      "Table": "application_{train|test}.csv",
+      "Row": "DAYS_BIRTH",
+      "Description": "Client's age in days at the time of application",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "21",
+      "Table": "application_{train|test}.csv",
+      "Row": "DAYS_EMPLOYED",
+      "Description": "How many days before the application the person started current employment",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "22",
+      "Table": "application_{train|test}.csv",
+      "Row": "DAYS_REGISTRATION",
+      "Description": "How many days before the application did client change his registration",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "23",
+      "Table": "application_{train|test}.csv",
+      "Row": "DAYS_ID_PUBLISH",
+      "Description": "How many days before the application did client change the identity document with which he applied for the loan",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "44",
+      "Table": "application_{train|test}.csv",
+      "Row": "EXT_SOURCE_1",
+      "Description": "Normalized score from external data source",
+      "Special": "normalized"
+    },
+    {
+      "": "45",
+      "Table": "application_{train|test}.csv",
+      "Row": "EXT_SOURCE_2",
+      "Description": "Normalized score from external data source",
+      "Special": "normalized"
+    },
+    {
+      "": "46",
+      "Table": "application_{train|test}.csv",
+      "Row": "EXT_SOURCE_3",
+      "Description": "Normalized score from external data source",
+      "Special": "normalized"
+    },
+    {
+      "": "98",
+      "Table": "application_{train|test}.csv",
+      "Row": "DAYS_LAST_PHONE_CHANGE",
+      "Description": "How many days before application did client change phone",
+      "Special": ""
+    },
+    {
+      "": "129",
+      "Table": "bureau.csv",
+      "Row": "DAYS_CREDIT",
+      "Description": "How many days before current application did client apply for Credit Bureau credit",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "131",
+      "Table": "bureau.csv",
+      "Row": "DAYS_CREDIT_ENDDATE",
+      "Description": "Remaining duration of CB credit (in days) at the time of application in Home Credit",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "132",
+      "Table": "bureau.csv",
+      "Row": "DAYS_ENDDATE_FACT",
+      "Description": "Days since CB credit ended at the time of application in Home Credit (only for closed credit)",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "140",
+      "Table": "bureau.csv",
+      "Row": "DAYS_CREDIT_UPDATE",
+      "Description": "How many days before loan application did last information about the Credit Bureau credit come",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "143",
+      "Table": "bureau_balance.csv",
+      "Row": "MONTHS_BALANCE",
+      "Description": "Month of balance relative to application date (-1 means the freshest balance date)",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "147",
+      "Table": "POS_CASH_balance.csv",
+      "Row": "MONTHS_BALANCE",
+      "Description": "Month of balance relative to application date (-1 means the information to the freshest monthly snapshot, 0 means the information at application - often it will be the same as -1 as many banks are not updating the information to Credit Bureau regularly )",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "155",
+      "Table": "credit_card_balance.csv",
+      "Row": "MONTHS_BALANCE",
+      "Description": "Month of balance relative to application date (-1 means the freshest balance date)",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "194",
+      "Table": "previous_application.csv",
+      "Row": "DAYS_DECISION",
+      "Description": "Relative to current application when was the decision about previous application made",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "208",
+      "Table": "previous_application.csv",
+      "Row": "DAYS_FIRST_DRAWING",
+      "Description": "Relative to application date of current application when was the first disbursement of the previous application",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "209",
+      "Table": "previous_application.csv",
+      "Row": "DAYS_FIRST_DUE",
+      "Description": "Relative to application date of current application when was the first due supposed to be of the previous application",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "210",
+      "Table": "previous_application.csv",
+      "Row": "DAYS_LAST_DUE_1ST_VERSION",
+      "Description": "Relative to application date of current application when was the first due of the previous application",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "211",
+      "Table": "previous_application.csv",
+      "Row": "DAYS_LAST_DUE",
+      "Description": "Relative to application date of current application when was the last due date of the previous application",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "212",
+      "Table": "previous_application.csv",
+      "Row": "DAYS_TERMINATION",
+      "Description": "Relative to application date of current application when was the expected termination of the previous application",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "218",
+      "Table": "installments_payments.csv",
+      "Row": "DAYS_INSTALMENT",
+      "Description": "When the installment of previous credit was supposed to be paid (relative to application date of current loan)",
+      "Special": "time only relative to the application"
+    },
+    {
+      "": "219",
+      "Table": "installments_payments.csv",
+      "Row": "DAYS_ENTRY_PAYMENT",
+      "Description": "When was the installments of previous credit paid actually (relative to application date of current loan)",
+      "Special": "time only relative to the application"
+    }
+  ],
+  "field_rules": {
+    "bureau.*": "exclude every business value, count and flag from late-update bureau rows",
+    "bureau_balance.*": "negative-month values only; month 0 contributes one Boolean presence marker only",
+    "POS_CASH_balance.*": "negative-month values only; month 0 contributes one Boolean presence marker only",
+    "credit_card_balance.*": "negative-month values only; month 0 contributes one Boolean presence marker only",
+    "installments_payments.AMT_PAYMENT": "use only when actual payment date is finite and <=0; missing not zero",
+    "installments_payments.DAYS_INSTALMENT": "contractual schedule only, no proof of actual payment",
+    "application_train.TARGET": "label/control only",
+    "*.SK_ID_*": "join/index only",
+    "evaluation_coverage.*": "evaluation only, no predictors"
+  },
+  "source_masks": {
+    "bureau__predictive_record": {
+      "length": 1716428,
+      "allowed_records": 1716411
+    },
+    "previous_application__decision_at_or_before_t0": {
+      "length": 1670214,
+      "allowed_records": 1670214
+    },
+    "bureau_balance__value_record": {
+      "length": 27299925,
+      "allowed_records": 26688960
+    },
+    "bureau_balance__month0_marker_only": {
+      "length": 27299925,
+      "allowed_records": 610965
+    },
+    "POS_CASH_balance__value_record": {
+      "length": 10001358,
+      "allowed_records": 10001358
+    },
+    "POS_CASH_balance__month0_marker_only": {
+      "length": 10001358,
+      "allowed_records": 0
+    },
+    "credit_card_balance__value_record": {
+      "length": 3840312,
+      "allowed_records": 3840312
+    },
+    "credit_card_balance__month0_marker_only": {
+      "length": 3840312,
+      "allowed_records": 0
+    },
+    "installments_payments__past_or_current_scheduled_due": {
+      "length": 13605401,
+      "allowed_records": 13605401
+    },
+    "installments_payments__actual_payment_observed": {
+      "length": 13605401,
+      "allowed_records": 13602496
+    }
+  }
+}

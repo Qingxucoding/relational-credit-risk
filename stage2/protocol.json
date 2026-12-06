@@ -1,0 +1,99 @@
+{
+  "version": "stage2_v1",
+  "freeze_date": "2026-11-14",
+  "stage": 2,
+  "training_authorized": false,
+  "population": {
+    "rows": 307511,
+    "id": "SK_ID_CURR",
+    "row_index": "zero-based original application_train.csv order",
+    "keep_all_applications": true
+  },
+  "hypotheses": {
+    "primary": "H1",
+    "explanatory": "H3",
+    "H2_enabled": false
+  },
+  "main_evaluation": {
+    "name": "V2",
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "stratification": "TARGET only",
+    "outer_seed": 20261114,
+    "inner_seeds": {
+      "1": 20262115,
+      "2": 20262116,
+      "3": 20262117,
+      "4": 20262118,
+      "5": 20262119
+    },
+    "allocator": "NumPy per-class shuffle then cyclic assignment with carried class offset",
+    "scikit_learn_used": false,
+    "fold_labels": "outer 1..5; inner 1..3; -1 denotes not in this outer training set",
+    "metric": "ROC-AUC",
+    "outer_early_stopping": false
+  },
+  "V1_main_evaluation": false,
+  "V3": {
+    "role": "H3 supplementary coverage stress test",
+    "challenge_type": null,
+    "challenge_split_created": false,
+    "must_be_chosen_before_viewing_V2_subgroup_scores": true
+  },
+  "label_firewall": {
+    "stratification_and_aggregate_checks": "allowed",
+    "feature_generation_encoding_screening": "no label argument; no validation labels",
+    "supervised_feature_generation_target_encoding_and_screening": "disabled in this protocol",
+    "inner_validation": "early stopping and predeclared model/hyperparameter selection only",
+    "outer_validation": "final scoring only, after feature state and candidate are frozen",
+    "roles_are_local_to_active_split": true,
+    "outer_refit": "all outer-training labels may train the estimator after inner selection; old inner-validation membership is no longer an active holdout",
+    "outer_refit_rounds": "median of the three inner best_iteration values; never outer early stopping",
+    "unrestricted_python_or_raw_file_access_sandboxed": false
+  },
+  "time_policy": {
+    "bureau_update_positive": "exclude entire row from bureau predictive derivatives; keep application",
+    "bureau_missing_update": "quarantine unknown update; no missing cases in release",
+    "bureau_id_bridge": "all raw ID pairs usable for joining independent bureau_balance rows; no parent business values or late-update flags become predictors",
+    "monthly_zero": "one Boolean presence marker only; no numeric/status/count/last/recency/trend contribution",
+    "monthly_values": "MONTHS_BALANCE < 0 only",
+    "planned_dates": "planned namespace only, never observed-event or actual delinquency timing",
+    "actual_events": "finite relative date <= 0; no 365243; missing is unknown",
+    "no_pseudo_calendar": true
+  },
+  "evaluation_coverage": {
+    "file": "evaluation_coverage.csv",
+    "features_forbidden": true,
+    "primary_definition": "source information permitted by time policy, including allowed month-0 Boolean marker",
+    "secondary_definition": "negative-month/event values without marker-only presence",
+    "domains": [
+      "no_observed_history",
+      "bureau_only",
+      "home_credit_only",
+      "both_domains"
+    ],
+    "breadth_bands": [
+      "0",
+      "1",
+      "2-3",
+      "4-6"
+    ],
+    "fixed_for_all_ablations": true
+  },
+  "defaults_requiring_disclosure": [
+    "random seeds are implementation constants, not time",
+    "planned-only treatment includes ambiguous previous_application due/termination fields",
+    "ID-only late bureau bridge retained without business values",
+    "coverage means permitted information, marker-only has an explicit separate flag"
+  ],
+  "remaining_before_training": [
+    "stage 3 authorization",
+    "predeclared estimator candidates/budgets/selection tie-breaks",
+    "V3 challenge type remains user-selected",
+    "resolve or continue quarantining dictionary-semantic uncertainties"
+  ],
+  "runtime": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.1"
+  }
+}

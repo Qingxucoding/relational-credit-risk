@@ -1,0 +1,18 @@
+{
+  "model": {
+    "type": "LogisticRegression",
+    "penalty": "l2",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "max_iter_schedule": [
+      2000,
+      6000
+    ],
+    "warm_start_only_if_iteration_limit": true,
+    "class_weight": null,
+    "sample_weight": null,
+    "fit_intercept": true,
+    "random_state": 20261114
+  }
+}
